@@ -1206,6 +1206,10 @@ async def post_init(app):
 
 
 def main():
+    if not BOT_TOKEN:
+        raise SystemExit("❌ Укажи BOT_TOKEN в .env файле")
+    if not ALLOWED_USER_IDS:
+        raise SystemExit("❌ Укажи ALLOWED_USER_ID в .env файле")
     migrate_legacy()
     # concurrent_updates=True — иначе входящее "стоп" не обработается, пока
     # предыдущий хэндлер (зависший в run_in_executor на claude) не завершится.

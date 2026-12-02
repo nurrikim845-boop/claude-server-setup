@@ -1,13 +1,18 @@
 {
   "theme": "dark",
   "permissions": {
-    "allow": ["Bash(*)", "Read(*)", "Write(*)", "Edit(*)", "MultiEdit(*)", "WebFetch(*)", "WebSearch(*)", "TodoRead(*)", "TodoWrite(*)", "mcp__telegram__*"],
+    "allow": [
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "MultiEdit(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "TodoRead(*)",
+      "TodoWrite(*)",
+      "mcp__telegram__*"
+    ],
     "deny": []
-  },
-  "mcpServers": {
-    "telegram": {
-      "command": "/root/tgbot/venv/bin/python",
-      "args": ["/root/tgbot/telegram_mcp.py"]
-    }
   }
 }

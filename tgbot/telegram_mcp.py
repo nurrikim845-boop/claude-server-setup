@@ -11,7 +11,7 @@ import requests
 from mcp.server.fastmcp import FastMCP
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-CHAT_ID = os.getenv("ALLOWED_USER_ID", "")
+CHAT_ID = os.getenv("ALLOWED_USER_ID", "").split(",")[0].strip()
 API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 mcp = FastMCP("telegram")
