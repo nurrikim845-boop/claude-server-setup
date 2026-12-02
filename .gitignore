@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Secrets
+.env
+credentials.json
+token.json
+
+# Bot data
+data.json
+.session_id
+
+# Images / personal files
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Claude Code internals
+.claude/history.jsonl
+.claude/projects/
+.claude/sessions/
+.claude/cache/
+.claude/downloads/
+.claude/shell-snapshots/
+
+# Runtime state
+state.json
+*.log
+*.bak
+.env.*
+!.env.example
+.auth_state.json

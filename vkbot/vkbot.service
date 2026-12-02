@@ -1,0 +1,15 @@
+[Unit]
+Description=VK Claude Code Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/vkbot
+ExecStart=/root/vkbot/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+EnvironmentFile=/root/vkbot/.env
+
+[Install]
+WantedBy=multi-user.target
