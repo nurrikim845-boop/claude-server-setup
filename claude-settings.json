@@ -13,6 +13,18 @@
       "TodoWrite(*)",
       "mcp__telegram__*"
     ],
-    "deny": []
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf /etc:*)",
+      "Bash(rm -rf /boot:*)",
+      "Bash(mkfs:*)",
+      "Bash(dd:* of=/dev/*)",
+      "Edit(//boot/**)",
+      "Edit(//etc/passwd)",
+      "Edit(//etc/shadow)",
+      "Edit(//etc/sudoers)",
+      "Edit(//etc/fstab)"
+    ]
   }
 }

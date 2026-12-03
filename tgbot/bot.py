@@ -14,6 +14,8 @@ from telegram.ext import ApplicationBuilder, MessageHandler, CommandHandler, Cal
 from dotenv import load_dotenv
 
 logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s", level=logging.INFO)
+# httpx на уровне INFO пишет в журнал URL запроса вместе с токеном бота
+logging.getLogger("httpx").setLevel(logging.WARNING)
 load_dotenv()
 
 
@@ -897,12 +899,11 @@ async def cmd_analyst(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
     stop_zone_task(update.message.chat_id)  # переключение зоны обрывает фоновую задачу прошлой
     data = load_data()
-    agent = data["agents"].get("analyst")
-    if not agent:
-        await update.message.reply_text(
-            "❌ Агент `analyst` не найден в конфиге.", parse_mode="Markdown"
-        )
-        return
+    # на чистой установке агента ещё нет — создаём; инструкции берутся из CLAUDE.md зоны
+    agent = data["agents"].setdefault("analyst", {
+        "system_prompt": None, "model": "sonnet", "work_dir": ANALYSTZONE_DIR,
+        "allowed_tools": [], "disallowed_tools": [],
+    })
     data["state"].update({
         "agent": "analyst",
         "session_id": None,

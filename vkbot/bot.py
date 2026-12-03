@@ -796,10 +796,11 @@ async def handle_zone(message: Message, args: list[str]):
 async def handle_analyst(message: Message, args: list[str]):
     stop_zone_task(message.peer_id)  # переключение зоны обрывает фоновую задачу прошлой
     data = load_data()
-    agent = data["agents"].get("analyst")
-    if not agent:
-        await message.answer("❌ Агент analyst не найден в конфиге.", keyboard=main_keyboard())
-        return
+    # на чистой установке агента ещё нет — создаём; инструкции берутся из CLAUDE.md зоны
+    agent = data["agents"].setdefault("analyst", {
+        "system_prompt": None, "model": "sonnet", "work_dir": ANALYSTZONE_DIR,
+        "allowed_tools": [], "disallowed_tools": [],
+    })
     data["state"].update({
         "agent": "analyst",
         "session_id": None,
